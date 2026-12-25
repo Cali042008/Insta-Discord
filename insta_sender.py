@@ -1,26 +1,34 @@
-from instagrapi import Client
 import os
+
 from dotenv import load_dotenv
+from instagrapi import Client
+
 from discord_sender import send_message
 
 
 load_dotenv()
 password = os.getenv("IG_PASS")
-username= os.getenv("IG_USER")
-target_id=os.getenv("DENI")
+username = os.getenv("IG_USER")
+target_id = os.getenv("12B")
+my_name=os.getenv("NAME")
 
 cl = Client()
 cl.load_settings("session.json")
 cl.login(username, password)
 cl.dump_settings("session.json")
 
-messages = cl.direct_messages(target_id, amount=10)
+thread = cl.direct_thread(target_id, amount=10)
 
-for message in messages:
-     message_real=message.text
-     user=message.user_id
-     type=message.item_type
-     if type != "text":
-      continue
-     send_message(user,message_real)
+names = {}
 
+for name in thread.users:
+    names[name.pk] = name.username
+names[cl.user_id]=my_name
+
+
+
+for message in reversed(thread.messages):
+    name = names.get(str(message.user_id), "unknown")
+    text = message.text
+    if message.item_type == "text":
+     send_message(name, text)
