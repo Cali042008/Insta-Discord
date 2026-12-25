@@ -10,7 +10,7 @@ load_dotenv()
 password = os.getenv("IG_PASS")
 username = os.getenv("IG_USER")
 target_id = os.getenv("12B")
-my_name=os.getenv("NAME")
+my_name = os.getenv("NAME")
 
 cl = Client()
 cl.load_settings("session.json")
@@ -23,12 +23,11 @@ names = {}
 
 for name in thread.users:
     names[name.pk] = name.username
-names[cl.user_id]=my_name
-
+names[cl.user_id] = my_name
 
 
 for message in reversed(thread.messages):
     name = names.get(str(message.user_id), "unknown")
     text = message.text
     if message.item_type == "text":
-     send_message(name, text)
+        send_message(name, text)
