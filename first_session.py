@@ -18,5 +18,3 @@ else:
 verification_code = input("2FA:")
 cl.login(username, password, verification_code=verification_code)
 cl.dump_settings("session.json")
-target_id = cl.user_id_from_username("dollxiee")
-print(target_id)

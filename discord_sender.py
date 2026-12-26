@@ -17,19 +17,16 @@ def send_message(name, text):
     )
     response.raise_for_status()
 
-def send_image(name,image):
+
+def send_image(name, image):
     load_dotenv()
     WEBHOOK = os.getenv("WEBHOOK")
     response = httpx.post(
-            WEBHOOK,
-            json={
-                "username": name,
-                "embeds": [{
-    "image": {
-      "url": image
-    }
-  }]
-                # you can add embeds here, too
-            },
-        )
+        WEBHOOK,
+        json={
+            "username": name,
+            "embeds": [{"image": {"url": image}}],
+            # you can add embeds here, too
+        },
+    )
     response.raise_for_status()
