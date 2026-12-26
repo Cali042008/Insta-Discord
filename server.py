@@ -24,3 +24,4 @@ while True :
       send(cl, target_id, my_name)
     except (ClientConnectionError, httpx.HTTPError) as e:
        print("Connection problem, trying again later:", e)
+    time.sleep(random.randrange(180,300))
