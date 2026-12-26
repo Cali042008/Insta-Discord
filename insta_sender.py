@@ -41,21 +41,24 @@ def send(cl,target_id,my_name):
     if breakk == 0:
         messages_list = messages_list[:20]
     names={}
+    pics={}
     for name in thread.users:
         names[name.pk] = name.username
+        pics[name.pk]= str(name.profile_pic_url)
     names[str(cl.user_id)] = my_name
-
+    pics[str(cl.user_id)] = "https://discoelysium.wiki.gg/wiki/Harry_Du_Bois"
 
     for message in reversed(messages_list):
         name = names.get(str(message.user_id), "unknown")
         text = message.text
+        pfp=  pics.get(str(message.user_id),"https://disco-elysium.fandom.com/wiki/Kim_Kitsuragi")
         if message.item_type == "text":
-            send_message(name, text)
+            send_message(name, text,pfp)
             with open ("last_id.txt","w") as f:
                 f.write(message.id)  
         else:
             if message.item_type == "media" and message.media.media_type == 1:
-                send_image(name, str(message.media.thumbnail_url))
+                send_image(name, str(message.media.thumbnail_url),pfp)
                 with open ("last_id.txt","w") as f:
                             f.write(message.id)
         time.sleep(1)
