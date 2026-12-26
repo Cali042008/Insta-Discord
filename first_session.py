@@ -1,7 +1,7 @@
-from instagrapi import Client
 import os
-from dotenv import load_dotenv
 
+from dotenv import load_dotenv
+from instagrapi import Client
 
 load_dotenv()
 password = os.getenv("IG_PASS")

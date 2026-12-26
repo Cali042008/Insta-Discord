@@ -1,9 +1,10 @@
-import httpx
 import os
+
+import httpx
 from dotenv import load_dotenv
 
 
-def send_message(name, text,pfp):
+def send_message(name, text, pfp):
     load_dotenv()
     WEBHOOK = os.getenv("WEBHOOK")
     response = httpx.post(
@@ -18,7 +19,7 @@ def send_message(name, text,pfp):
     response.raise_for_status()
 
 
-def send_image(name, image,pfp):
+def send_image(name, image, pfp):
     load_dotenv()
     WEBHOOK = os.getenv("WEBHOOK")
     response = httpx.post(
