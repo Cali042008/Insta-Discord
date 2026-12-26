@@ -1,7 +1,6 @@
 import httpx
 import os
 from dotenv import load_dotenv
-import json
 
 
 def send_message(name, text):
